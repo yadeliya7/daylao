@@ -1,0 +1,337 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* DaylaoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000001 /* DaylaoApp.swift */; };
+		A10000020000000000000001 /* DailyEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000001 /* DailyEntry.swift */; };
+		A10000030000000000000001 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000030000000000000001 /* AppState.swift */; };
+		A10000040000000000000001 /* DaylaoStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000040000000000000001 /* DaylaoStrings.swift */; };
+		A10000050000000000000001 /* DaylaoTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000050000000000000001 /* DaylaoTheme.swift */; };
+		A10000060000000000000001 /* StoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000060000000000000001 /* StoryService.swift */; };
+		A10000070000000000000001 /* InsightsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000070000000000000001 /* InsightsService.swift */; };
+		A10000080000000000000001 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000080000000000000001 /* NotificationService.swift */; };
+		A10000090000000000000001 /* PdfExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000090000000000000001 /* PdfExportService.swift */; };
+		A10000100000000000000001 /* BiometricService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000100000000000000001 /* BiometricService.swift */; };
+		A10000110000000000000001 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000110000000000000001 /* MainTabView.swift */; };
+		A10000120000000000000001 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000120000000000000001 /* OnboardingView.swift */; };
+		A10000130000000000000001 /* PinLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000130000000000000001 /* PinLockView.swift */; };
+		A10000140000000000000001 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000140000000000000001 /* HomeView.swift */; };
+		A10000150000000000000001 /* DailyEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000150000000000000001 /* DailyEditorView.swift */; };
+		A10000160000000000000001 /* JournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000160000000000000001 /* JournalView.swift */; };
+		A10000170000000000000001 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000170000000000000001 /* CalendarView.swift */; };
+		A10000180000000000000001 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000180000000000000001 /* InsightsView.swift */; };
+		A10000190000000000000001 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000190000000000000001 /* ProfileView.swift */; };
+		A10000200000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F10000200000000000000001 /* Assets.xcassets */; };
+		A10000210000000000000001 /* stories.json in Resources */ = {isa = PBXBuildFile; fileRef = F10000210000000000000001 /* stories.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F10000000000000000000001 /* Daylao.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Daylao.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000010000000000000001 /* DaylaoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaylaoApp.swift; sourceTree = "<group>"; };
+		F10000020000000000000001 /* DailyEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyEntry.swift; sourceTree = "<group>"; };
+		F10000030000000000000001 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		F10000040000000000000001 /* DaylaoStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaylaoStrings.swift; sourceTree = "<group>"; };
+		F10000050000000000000001 /* DaylaoTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaylaoTheme.swift; sourceTree = "<group>"; };
+		F10000060000000000000001 /* StoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryService.swift; sourceTree = "<group>"; };
+		F10000070000000000000001 /* InsightsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsService.swift; sourceTree = "<group>"; };
+		F10000080000000000000001 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		F10000090000000000000001 /* PdfExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PdfExportService.swift; sourceTree = "<group>"; };
+		F10000100000000000000001 /* BiometricService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricService.swift; sourceTree = "<group>"; };
+		F10000110000000000000001 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		F10000120000000000000001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		F10000130000000000000001 /* PinLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinLockView.swift; sourceTree = "<group>"; };
+		F10000140000000000000001 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		F10000150000000000000001 /* DailyEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyEditorView.swift; sourceTree = "<group>"; };
+		F10000160000000000000001 /* JournalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalView.swift; sourceTree = "<group>"; };
+		F10000170000000000000001 /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
+		F10000180000000000000001 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		F10000190000000000000001 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		F10000200000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F10000210000000000000001 /* stories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = stories.json; sourceTree = "<group>"; };
+		F10000220000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B10000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G10000010000000000000001 /* Daylao */,
+				G10000070000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G10000010000000000000001 /* Daylao */ = {
+			isa = PBXGroup;
+			children = (
+				F10000010000000000000001 /* DaylaoApp.swift */,
+				F10000220000000000000001 /* Info.plist */,
+				G10000020000000000000001 /* Models */,
+				G10000030000000000000001 /* Core */,
+				G10000040000000000000001 /* Services */,
+				G10000050000000000000001 /* Views */,
+				G10000060000000000000001 /* Resources */,
+			);
+			path = Daylao;
+			sourceTree = "<group>";
+		};
+		G10000020000000000000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F10000020000000000000001 /* DailyEntry.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		G10000030000000000000001 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				F10000030000000000000001 /* AppState.swift */,
+				F10000040000000000000001 /* DaylaoStrings.swift */,
+				F10000050000000000000001 /* DaylaoTheme.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		G10000040000000000000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F10000060000000000000001 /* StoryService.swift */,
+				F10000070000000000000001 /* InsightsService.swift */,
+				F10000080000000000000001 /* NotificationService.swift */,
+				F10000090000000000000001 /* PdfExportService.swift */,
+				F10000100000000000000001 /* BiometricService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		G10000050000000000000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F10000110000000000000001 /* MainTabView.swift */,
+				F10000120000000000000001 /* OnboardingView.swift */,
+				F10000130000000000000001 /* PinLockView.swift */,
+				F10000140000000000000001 /* HomeView.swift */,
+				F10000150000000000000001 /* DailyEditorView.swift */,
+				F10000160000000000000001 /* JournalView.swift */,
+				F10000170000000000000001 /* CalendarView.swift */,
+				F10000180000000000000001 /* InsightsView.swift */,
+				F10000190000000000000001 /* ProfileView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G10000060000000000000001 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F10000200000000000000001 /* Assets.xcassets */,
+				F10000210000000000000001 /* stories.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		G10000070000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000001 /* Daylao.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T10000010000000000000001 /* Daylao */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C10000020000000000000001 /* Build configuration list for PBXNativeTarget "Daylao" */;
+			buildPhases = (
+				S10000010000000000000001 /* Sources */,
+				B10000010000000000000001 /* Frameworks */,
+				R10000010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Daylao;
+			productName = Daylao;
+			productReference = F10000000000000000000001 /* Daylao.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		P10000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+			};
+			buildConfigurationList = C10000010000000000000001 /* Build configuration list for PBXProject "Daylao" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = tr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				tr,
+				en,
+				Base,
+			);
+			mainGroup = G10000000000000000000001;
+			productRefGroup = G10000070000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T10000010000000000000001 /* Daylao */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		R10000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000200000000000000001 /* Assets.xcassets in Resources */,
+				A10000210000000000000001 /* stories.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		S10000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* DaylaoApp.swift in Sources */,
+				A10000020000000000000001 /* DailyEntry.swift in Sources */,
+				A10000030000000000000001 /* AppState.swift in Sources */,
+				A10000040000000000000001 /* DaylaoStrings.swift in Sources */,
+				A10000050000000000000001 /* DaylaoTheme.swift in Sources */,
+				A10000060000000000000001 /* StoryService.swift in Sources */,
+				A10000070000000000000001 /* InsightsService.swift in Sources */,
+				A10000080000000000000001 /* NotificationService.swift in Sources */,
+				A10000090000000000000001 /* PdfExportService.swift in Sources */,
+				A10000100000000000000001 /* BiometricService.swift in Sources */,
+				A10000110000000000000001 /* MainTabView.swift in Sources */,
+				A10000120000000000000001 /* OnboardingView.swift in Sources */,
+				A10000130000000000000001 /* PinLockView.swift in Sources */,
+				A10000140000000000000001 /* HomeView.swift in Sources */,
+				A10000150000000000000001 /* DailyEditorView.swift in Sources */,
+				A10000160000000000000001 /* JournalView.swift in Sources */,
+				A10000170000000000000001 /* CalendarView.swift in Sources */,
+				A10000180000000000000001 /* InsightsView.swift in Sources */,
+				A10000190000000000000001 /* ProfileView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D10000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D10000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D10000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Daylao/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.daylao.ios;
+				PRODUCT_NAME = Daylao;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D10000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Daylao/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.daylao.ios;
+				PRODUCT_NAME = Daylao;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C10000010000000000000001 /* Build configuration list for PBXProject "Daylao" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D10000010000000000000001 /* Debug */,
+				D10000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C10000020000000000000001 /* Build configuration list for PBXNativeTarget "Daylao" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D10000030000000000000001 /* Debug */,
+				D10000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = P10000010000000000000001 /* Project object */;
+}
