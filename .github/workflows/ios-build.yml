@@ -1,0 +1,30 @@
+name: iOS Xcode Build Check
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate stories.json
+        run: python3 -m json.tool Daylao/Resources/stories.json > /dev/null
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build Daylao for iOS Simulator
+        run: |
+          xcodebuild \
+            -project Daylao.xcodeproj \
+            -scheme Daylao \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build

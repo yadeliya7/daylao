@@ -103,8 +103,10 @@ enum PdfExportService {
                 for filename in entry.mediaFilenames.prefix(3) {
                     if let img = AppState.loadImage(filename: filename) {
                         let imgRect = CGRect(x: x, y: y, width: 155, height: 120)
+                        ctx.cgContext.saveGState()
                         UIBezierPath(roundedRect: imgRect, cornerRadius: 10).addClip()
                         img.draw(in: imgRect)
+                        ctx.cgContext.restoreGState()
                         x += 168
                     }
                 }
