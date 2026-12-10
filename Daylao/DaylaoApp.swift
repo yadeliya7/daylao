@@ -26,6 +26,6 @@ struct DaylaoApp: App {
                 }
             }
         }
-        .modelContainer(for: DailyEntry.self)
+        .modelContainer(for: [DailyEntry.self, CustomHabit.self, TodoItem.self])
     }
 }

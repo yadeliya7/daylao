@@ -1,5 +1,23 @@
 import SwiftData
 import SwiftUI
+import UniformTypeIdentifiers
+
+struct DaylaoBackupDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.json] }
+    var data: Data
+
+    init(data: Data = Data()) {
+        self.data = data
+    }
+
+    init(configuration: ReadConfiguration) throws {
+        self.data = configuration.file.regularFileContents ?? Data()
+    }
+
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: data)
+    }
+}
 
 struct ProfileView: View {
     @Environment(AppState.self) private var state
@@ -15,8 +33,9 @@ struct ProfileView: View {
 
     @State private var shareURL: URL?
     @State private var showShare = false
-    @State private var showImportSheet = false
-    @State private var importJSONText = ""
+    @State private var showFileExporter = false
+    @State private var showFileImporter = false
+    @State private var backupDocument = DaylaoBackupDocument()
     @State private var toastMessage: String?
 
     var body: some View {
@@ -175,7 +194,7 @@ struct ProfileView: View {
                     }
                 }
 
-                // Data & Export
+                // Data & Native Files Export/Import
                 Section(s.dataSection) {
                     Button {
                         exportPDF(s: s)
@@ -184,23 +203,22 @@ struct ProfileView: View {
                     }
 
                     Button {
-                        exportJSON()
+                        prepareJSONExport()
                     } label: {
-                        Label(s.exportJson, systemImage: "externaldrive.badge.icloud")
+                        Label(s.exportJson, systemImage: "folder.badge.plus")
                     }
 
                     Button {
-                        importJSONText = ""
-                        showImportSheet = true
+                        showFileImporter = true
                     } label: {
-                        Label(s.importJson, systemImage: "arrow.clockwise.icloud")
+                        Label(s.importJson, systemImage: "arrow.down.doc")
                     }
                 }
 
                 Section {
                     HStack {
                         Spacer()
-                        Text("Daylao for iOS • v1.0.0")
+                        Text("Daylao for iOS • v1.1.0")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                         Spacer()
@@ -250,33 +268,33 @@ struct ProfileView: View {
                 }
                 .presentationDetents([.medium])
             }
-            .sheet(isPresented: $showImportSheet) {
-                NavigationStack {
-                    Form {
-                        Section {
-                            TextEditor(text: $importJSONText)
-                                .frame(minHeight: 180)
-                                .font(.caption.monospaced())
-                        }
+            .fileExporter(
+                isPresented: $showFileExporter,
+                document: backupDocument,
+                contentType: .json,
+                defaultFilename: "Daylao_Backup"
+            ) { result in
+                if case .failure(let error) = result {
+                    toastMessage = error.localizedDescription
+                }
+            }
+            .fileImporter(
+                isPresented: $showFileImporter,
+                allowedContentTypes: [.json]
+            ) { result in
+                switch result {
+                case .success(let url):
+                    let granted = url.startAccessingSecurityScopedResource()
+                    defer { if granted { url.stopAccessingSecurityScopedResource() } }
+                    do {
+                        let raw = try String(contentsOf: url, encoding: .utf8)
+                        let count = try state.importBackupJSON(raw, context: context)
+                        toastMessage = s.t("\(count) kayıt geri yüklendi!", "Restored \(count) entries!")
+                    } catch {
+                        toastMessage = error.localizedDescription
                     }
-                    .navigationTitle(s.importJson)
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(s.cancel) { showImportSheet = false }
-                        }
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button(s.save) {
-                                do {
-                                    let count = try state.importBackupJSON(importJSONText, context: context)
-                                    toastMessage = s.t("\(count) kayıt geri yüklendi!", "Restored \(count) entries!")
-                                    showImportSheet = false
-                                } catch {
-                                    toastMessage = error.localizedDescription
-                                }
-                            }
-                        }
-                    }
+                case .failure(let error):
+                    toastMessage = error.localizedDescription
                 }
             }
             .sheet(isPresented: $showShare) {
@@ -306,10 +324,12 @@ struct ProfileView: View {
         }
     }
 
-    private func exportJSON() {
+    private func prepareJSONExport() {
         do {
-            shareURL = try state.exportBackupJSON(entries: entries)
-            showShare = true
+            let url = try state.exportBackupJSON(entries: entries)
+            let data = try Data(contentsOf: url)
+            backupDocument = DaylaoBackupDocument(data: data)
+            showFileExporter = true
         } catch {
             toastMessage = error.localizedDescription
         }

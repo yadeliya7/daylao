@@ -26,6 +26,18 @@ struct DailyEditorView: View {
     @State private var showDeleteConfirm = false
     @State private var hapticTick = 0
 
+    // 8 clean, streamlined context tags instead of 20 cluttered chips
+    private let contextTags: [DaylaoActivity] = [
+        .init(id: "work", sfSymbol: "briefcase.fill", isHabit: false),
+        .init(id: "family", sfSymbol: "house.fill", isHabit: false),
+        .init(id: "friends", sfSymbol: "person.2.fill", isHabit: false),
+        .init(id: "sport", sfSymbol: "figure.run", isHabit: false),
+        .init(id: "coffee", sfSymbol: "cup.and.saucer.fill", isHabit: false),
+        .init(id: "reading", sfSymbol: "book.fill", isHabit: false),
+        .init(id: "art", sfSymbol: "paintpalette.fill", isHabit: false),
+        .init(id: "travel", sfSymbol: "airplane", isHabit: false)
+    ]
+
     init(
         initialDate: Date,
         preselectedMood: DaylaoMood? = nil,
@@ -51,7 +63,7 @@ struct DailyEditorView: View {
                     // 14-Day Horizontal Date Strip
                     dateStrip(accent: accent, strings: s)
 
-                    // Mood Section
+                    // 1. Mood Section
                     VStack(alignment: .leading, spacing: 12) {
                         Text(s.howAreYou).font(.headline)
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
@@ -81,126 +93,7 @@ struct DailyEditorView: View {
                         }
                     }
 
-                    // Sleep Quality
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(s.sleepLabel).font(.headline)
-                        HStack(spacing: 10) {
-                            ForEach(SleepQuality.allCases) { sleep in
-                                let isSelected = selectedSleep == sleep
-                                Button {
-                                    selectedSleep = isSelected ? nil : sleep
-                                    hapticTick += 1
-                                } label: {
-                                    VStack(spacing: 6) {
-                                        Image(systemName: sleep.sfSymbol)
-                                            .font(.title3)
-                                            .foregroundStyle(isSelected ? sleep.color : .secondary)
-                                        Text(s.sleepName(sleep))
-                                            .font(.caption.weight(isSelected ? .semibold : .regular))
-                                    }
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 12)
-                                    .background(isSelected ? sleep.color.opacity(0.16) : Color(.secondarySystemGroupedBackground))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                            .stroke(isSelected ? sleep.color : Color.clear, lineWidth: 1.5)
-                                    )
-                                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-
-                    // Weather
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(s.weatherLabel).font(.headline)
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 8) {
-                                ForEach(DaylaoWeather.allCases) { weather in
-                                    let isSelected = selectedWeather == weather
-                                    Button {
-                                        selectedWeather = isSelected ? nil : weather
-                                        hapticTick += 1
-                                    } label: {
-                                        Label(s.weatherName(weather), systemImage: weather.sfSymbol)
-                                            .font(.subheadline.weight(.medium))
-                                            .padding(.horizontal, 14)
-                                            .padding(.vertical, 9)
-                                            .background(isSelected ? accent.opacity(0.18) : Color(.secondarySystemGroupedBackground))
-                                            .foregroundStyle(isSelected ? accent : .primary)
-                                            .clipShape(Capsule())
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            }
-                        }
-                    }
-
-                    // Activities
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(s.activitiesLabel).font(.headline)
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 8)], spacing: 8) {
-                            ForEach(DaylaoActivity.all) { act in
-                                let isSelected = selectedActivities.contains(act.id)
-                                Button {
-                                    if isSelected {
-                                        selectedActivities.remove(act.id)
-                                    } else {
-                                        selectedActivities.insert(act.id)
-                                    }
-                                    hapticTick += 1
-                                } label: {
-                                    HStack(spacing: 6) {
-                                        Image(systemName: act.sfSymbol)
-                                            .font(.caption)
-                                        Text(s.activityName(act.id))
-                                            .font(.caption.weight(.medium))
-                                            .lineLimit(1)
-                                    }
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 9)
-                                    .padding(.horizontal, 8)
-                                    .background(isSelected ? accent.opacity(0.18) : Color(.secondarySystemGroupedBackground))
-                                    .foregroundStyle(isSelected ? accent : .primary)
-                                    .clipShape(Capsule())
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-
-                    // Magic Story Generator (New York Serif)
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack {
-                            Text(s.storyLabel).font(.headline)
-                            Spacer()
-                            Button {
-                                storyText = StoryService.shared.generate(
-                                    mood: selectedMood,
-                                    sleep: selectedSleep,
-                                    weather: selectedWeather,
-                                    activityIDs: Array(selectedActivities),
-                                    locale: state.languageCode
-                                )
-                                hapticTick += 1
-                            } label: {
-                                Label(storyText.isEmpty ? s.generateStory : s.refreshStory, systemImage: "sparkles")
-                                    .font(.subheadline.weight(.semibold))
-                            }
-                            .tint(accent)
-                        }
-
-                        TextEditor(text: $storyText)
-                            .font(.system(.body, design: .serif))
-                            .frame(minHeight: 96)
-                            .padding(10)
-                            .scrollContentBackground(.hidden)
-                            .background(Color(.secondarySystemGroupedBackground))
-                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    }
-
-                    // Personal Note
+                    // 2. Personal Note (Front & Center)
                     VStack(alignment: .leading, spacing: 10) {
                         Text(s.personalNote).font(.headline)
                         if let promptQuestion {
@@ -214,13 +107,127 @@ struct DailyEditorView: View {
                         }
 
                         TextField(s.notePlaceholder, text: $noteText, axis: .vertical)
-                            .lineLimit(4...8)
+                            .lineLimit(4...10)
                             .padding(14)
                             .background(Color(.secondarySystemGroupedBackground))
                             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
 
-                    // Photos
+                    // 3. Compact Sleep & Weather Row
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("\(s.sleepLabel) & \(s.weatherLabel)").font(.headline)
+
+                        HStack(spacing: 8) {
+                            ForEach(SleepQuality.allCases) { sleep in
+                                let isSelected = selectedSleep == sleep
+                                Button {
+                                    selectedSleep = isSelected ? nil : sleep
+                                    hapticTick += 1
+                                } label: {
+                                    Label(s.sleepName(sleep), systemImage: sleep.sfSymbol)
+                                        .font(.caption.weight(isSelected ? .bold : .medium))
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 10)
+                                        .background(isSelected ? sleep.color.opacity(0.18) : Color(.secondarySystemGroupedBackground))
+                                        .foregroundStyle(isSelected ? sleep.color : .primary)
+                                        .clipShape(Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(DaylaoWeather.allCases) { weather in
+                                    let isSelected = selectedWeather == weather
+                                    Button {
+                                        selectedWeather = isSelected ? nil : weather
+                                        hapticTick += 1
+                                    } label: {
+                                        Label(s.weatherName(weather), systemImage: weather.sfSymbol)
+                                            .font(.caption.weight(.medium))
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 8)
+                                            .background(isSelected ? accent.opacity(0.18) : Color(.secondarySystemGroupedBackground))
+                                            .foregroundStyle(isSelected ? accent : .primary)
+                                            .clipShape(Capsule())
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+                        }
+                    }
+
+                    // 4. Streamlined Context Tags (8 Clean Chips)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(s.t("Günün Bağlamı", "Day Context")).font(.headline)
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                            ForEach(contextTags) { act in
+                                let isSelected = selectedActivities.contains(act.id)
+                                Button {
+                                    if isSelected {
+                                        selectedActivities.remove(act.id)
+                                    } else {
+                                        selectedActivities.insert(act.id)
+                                    }
+                                    hapticTick += 1
+                                } label: {
+                                    VStack(spacing: 5) {
+                                        Image(systemName: act.sfSymbol)
+                                            .font(.subheadline)
+                                        Text(s.activityName(act.id))
+                                            .font(.caption2.weight(.medium))
+                                            .lineLimit(1)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 10)
+                                    .background(isSelected ? accent.opacity(0.18) : Color(.secondarySystemGroupedBackground))
+                                    .foregroundStyle(isSelected ? accent : .primary)
+                                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+
+                    // 5. Optional 1-Tap Magic Story (Never Forced)
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack {
+                            Text(s.t("Günün Özeti (İsteğe Bağlı)", "Daily Summary (Optional)")).font(.headline)
+                            Spacer()
+                            Button {
+                                storyText = StoryService.shared.generate(
+                                    mood: selectedMood,
+                                    sleep: selectedSleep,
+                                    weather: selectedWeather,
+                                    activityIDs: Array(selectedActivities),
+                                    locale: state.languageCode
+                                )
+                                hapticTick += 1
+                            } label: {
+                                Label(
+                                    storyText.isEmpty ? s.t("Hikâyeye Dönüştür", "Summarize") : s.refreshStory,
+                                    systemImage: "sparkles"
+                                )
+                                .font(.caption.weight(.bold))
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.mini)
+                            .tint(accent)
+                        }
+
+                        if !storyText.isEmpty {
+                            TextEditor(text: $storyText)
+                                .font(.system(.body, design: .serif))
+                                .frame(minHeight: 84)
+                                .padding(10)
+                                .scrollContentBackground(.hidden)
+                                .background(Color(.secondarySystemGroupedBackground))
+                                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        }
+                    }
+
+                    // 6. Photos
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
                             Text("\(s.photosLabel) (\(mediaFilenames.count)/5)").font(.headline)
@@ -279,8 +286,7 @@ struct DailyEditorView: View {
                         Button(role: .destructive) {
                             showDeleteConfirm = true
                         } label: {
-                            Image(systemName: "trash")
-                                .foregroundStyle(.red)
+                            Image(systemName: "trash").foregroundStyle(.red)
                         }
                     }
                     Button(s.save) { saveEntry() }
@@ -381,15 +387,6 @@ struct DailyEditorView: View {
     private func saveEntry() {
         let cleanNote = noteText.trimmingCharacters(in: .whitespacesAndNewlines)
         let cleanStory = storyText.trimmingCharacters(in: .whitespacesAndNewlines)
-        let generated = cleanStory.isEmpty
-            ? StoryService.shared.generate(
-                mood: selectedMood,
-                sleep: selectedSleep,
-                weather: selectedWeather,
-                activityIDs: Array(selectedActivities),
-                locale: state.languageCode
-            )
-            : cleanStory
 
         if let existing = existingEntry {
             existing.moodCode = selectedMood.rawValue
@@ -397,7 +394,7 @@ struct DailyEditorView: View {
             existing.weather = selectedWeather?.rawValue
             existing.activityIDs = Array(selectedActivities)
             existing.note = cleanNote.isEmpty ? nil : cleanNote
-            existing.savedStory = generated
+            existing.savedStory = cleanStory.isEmpty ? nil : cleanStory
             existing.customStory = cleanStory.isEmpty ? nil : cleanStory
             existing.mediaFilenames = mediaFilenames
             existing.promptQuestion = promptQuestion
@@ -407,7 +404,7 @@ struct DailyEditorView: View {
                 moodCode: selectedMood.rawValue,
                 note: cleanNote.isEmpty ? nil : cleanNote,
                 customStory: cleanStory.isEmpty ? nil : cleanStory,
-                savedStory: generated,
+                savedStory: cleanStory.isEmpty ? nil : cleanStory,
                 sleepQuality: selectedSleep?.rawValue,
                 weather: selectedWeather?.rawValue,
                 activityIDs: Array(selectedActivities),

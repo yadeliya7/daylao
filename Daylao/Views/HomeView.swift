@@ -1,23 +1,43 @@
 import SwiftData
 import SwiftUI
+import WidgetKit
 
 struct HomeView: View {
     @Environment(AppState.self) private var state
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+
     @Query(sort: \DailyEntry.date, order: .reverse) private var entries: [DailyEntry]
+    @Query(sort: \CustomHabit.sortOrder, order: .forward) private var habits: [CustomHabit]
+    @Query(sort: \TodoItem.createdAt, order: .forward) private var allTodos: [TodoItem]
 
     let onProfileTap: () -> Void
 
     @State private var editorConfig: EditorSheetConfig?
-    @State private var showSelectMoodAlert = false
+    @State private var showAddHabit = false
+    @State private var editingHabit: CustomHabit?
+    @State private var newTodoText = ""
     @State private var levelUpMessage: String?
     @State private var hapticTrigger = 0
 
     private var today: Date { Calendar.current.startOfDay(for: Date()) }
+    private var todayKey: String { DailyEntry.makeDateKey(today) }
+
+    private var yesterdayKey: String {
+        let y = Calendar.current.date(byAdding: .day, value: -1, to: today) ?? today
+        return DailyEntry.makeDateKey(y)
+    }
 
     private var todayEntry: DailyEntry? {
-        let key = DailyEntry.makeDateKey(today)
-        return entries.first(where: { $0.dateKey == key })
+        entries.first(where: { $0.dateKey == todayKey })
+    }
+
+    private var todayTodos: [TodoItem] {
+        allTodos.filter { $0.dateKey == todayKey }
+    }
+
+    private var yesterdayUnfinishedTodos: [TodoItem] {
+        allTodos.filter { $0.dateKey == yesterdayKey && !$0.isCompleted }
     }
 
     private var earlierThisMonth: [DailyEntry] {
@@ -37,7 +57,8 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    // Quick Stats Row (Streak + Total Memories)
+                    // 1. Quick Stats Row (Streak + Habits Today)
+                    let doneHabitsCount = habits.filter { $0.isCompleted(on: today) }.count
                     HStack(spacing: 12) {
                         statTile(
                             symbol: "flame.fill",
@@ -46,14 +67,20 @@ struct HomeView: View {
                             value: "\(state.journalStreak(entries: entries)) \(s.daysUnit)"
                         )
                         statTile(
-                            symbol: "book.closed.fill",
+                            symbol: "checkmark.circle.fill",
                             color: Color(red: 0.19, green: 0.56, blue: 0.46),
-                            label: s.memoriesLabel,
-                            value: "\(entries.count)"
+                            label: s.dailyHabits,
+                            value: "\(doneHabitsCount)/\(habits.count)"
                         )
                     }
 
-                    // Quick Mood Selector Card
+                    // 2. Daily To-Do ("Bugünün Odağı")
+                    todoSection(s: s, accent: accent)
+
+                    // 3. Custom Habits with Rings + Add/Edit
+                    habitsSection(s: s, accent: accent)
+
+                    // 4. Quick Mood Selector Card
                     VStack(alignment: .leading, spacing: 14) {
                         HStack {
                             Text(s.howAreYou).font(.headline)
@@ -95,7 +122,7 @@ struct HomeView: View {
                     }
                     .daylaoCard()
 
-                    // Daily Reflection Prompt Card (New York Serif)
+                    // 5. Daily Reflection Prompt Card (New York Serif)
                     VStack(alignment: .leading, spacing: 12) {
                         Label(s.dailyPromptTitle, systemImage: "lightbulb.fill")
                             .font(.caption.weight(.bold))
@@ -132,68 +159,7 @@ struct HomeView: View {
                     )
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
 
-                    // Daily Habits & Auto-Leveling Streaks
-                    VStack(alignment: .leading, spacing: 12) {
-                        HStack {
-                            Text(s.dailyHabits).font(.headline)
-                            Spacer()
-                            Text("\(s.goalTarget): \(state.goalDuration) \(s.daysUnit)")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(accent)
-                        }
-
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 10) {
-                                ForEach(DaylaoActivity.habits) { habit in
-                                    let isDone = todayEntry?.activityIDs.contains(habit.id) ?? false
-                                    let streak = state.habitStreak(habitID: habit.id, entries: entries, referenceDate: today)
-                                    let progress = min(Double(streak) / Double(max(1, state.goalDuration)), 1.0)
-
-                                    Button {
-                                        toggleHabit(habit.id)
-                                    } label: {
-                                        VStack(spacing: 8) {
-                                            ZStack {
-                                                Circle()
-                                                    .stroke(
-                                                        isDone ? Color.white.opacity(0.28) : accent.opacity(0.15),
-                                                        lineWidth: 3.5
-                                                    )
-                                                Circle()
-                                                    .trim(from: 0, to: progress)
-                                                    .stroke(
-                                                        isDone ? Color.white : accent,
-                                                        style: StrokeStyle(lineWidth: 3.5, lineCap: .round)
-                                                    )
-                                                    .rotationEffect(.degrees(-90))
-                                                Image(systemName: habit.sfSymbol)
-                                                    .font(.system(size: 16, weight: .semibold))
-                                                    .foregroundStyle(isDone ? .white : accent)
-                                            }
-                                            .frame(width: 40, height: 40)
-
-                                            Text(s.activityName(habit.id))
-                                                .font(.caption2.weight(.semibold))
-                                                .foregroundStyle(isDone ? .white : .primary)
-                                                .lineLimit(1)
-
-                                            Text("\(streak)/\(state.goalDuration)")
-                                                .font(.caption2)
-                                                .foregroundStyle(isDone ? .white.opacity(0.78) : .secondary)
-                                        }
-                                        .frame(width: 90)
-                                        .padding(.vertical, 12)
-                                        .padding(.horizontal, 6)
-                                        .background(isDone ? accent : Color(.secondarySystemGroupedBackground))
-                                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            }
-                        }
-                    }
-
-                    // Today's Entry Card
+                    // 6. Today's Entry Card
                     if let todayEntry {
                         VStack(alignment: .leading, spacing: 10) {
                             Text(s.todayEntry).font(.headline)
@@ -203,7 +169,7 @@ struct HomeView: View {
                         }
                     }
 
-                    // Earlier This Month
+                    // 7. Earlier This Month
                     if !earlierThisMonth.isEmpty {
                         VStack(alignment: .leading, spacing: 10) {
                             Text(s.recentMemories).font(.headline)
@@ -213,19 +179,6 @@ struct HomeView: View {
                                 }
                             }
                         }
-                    } else if todayEntry == nil {
-                        VStack(spacing: 12) {
-                            Image(systemName: "book.pages")
-                                .font(.system(size: 36))
-                                .foregroundStyle(accent.opacity(0.6))
-                            Text(s.emptyHome)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 28)
-                        .daylaoCard()
                     }
                 }
                 .padding(20)
@@ -256,15 +209,18 @@ struct HomeView: View {
                     }
                 }
             }
-            .sheet(item: $editorConfig) { cfg in
+            .sheet(item: $editorConfig, onDismiss: syncWidgetSnapshot) { cfg in
                 DailyEditorView(
                     initialDate: cfg.date,
                     preselectedMood: cfg.mood,
                     initialPrompt: cfg.prompt
                 )
             }
-            .alert(s.selectMoodFirst, isPresented: $showSelectMoodAlert) {
-                Button("OK", role: .cancel) {}
+            .sheet(isPresented: $showAddHabit) {
+                HabitEditorSheet(onChanged: syncWidgetSnapshot)
+            }
+            .sheet(item: $editingHabit) { habit in
+                HabitEditorSheet(habitToEdit: habit, onChanged: syncWidgetSnapshot)
             }
             .alert(levelUpMessage ?? "", isPresented: Binding(
                 get: { levelUpMessage != nil },
@@ -272,7 +228,290 @@ struct HomeView: View {
             )) {
                 Button("OK", role: .cancel) {}
             }
+            .onAppear {
+                CustomHabit.seedDefaultsIfNeeded(context: context, isTr: s.isTr)
+                applyPendingWidgetToggles()
+                syncWidgetSnapshot()
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active {
+                    applyPendingWidgetToggles()
+                    syncWidgetSnapshot()
+                }
+            }
         }
+    }
+
+    // MARK: - To-Do Section
+
+    private func todoSection(s: DaylaoStrings, accent: Color) -> some View {
+        let completed = todayTodos.filter(\.isCompleted).count
+
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label(s.t("Bugünün Odağı", "Today's Focus"), systemImage: "checklist")
+                    .font(.headline)
+                Spacer()
+                if !todayTodos.isEmpty {
+                    Text("\(completed)/\(todayTodos.count)")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(accent)
+                }
+            }
+
+            if !yesterdayUnfinishedTodos.isEmpty {
+                Button {
+                    carryOverYesterdayTodos()
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "arrow.uturn.forward.circle.fill")
+                        Text(s.t(
+                            "Dünden kalan \(yesterdayUnfinishedTodos.count) görevi bugüne taşı",
+                            "Move \(yesterdayUnfinishedTodos.count) unfinished task(s) from yesterday"
+                        ))
+                        .font(.caption.weight(.semibold))
+                        Spacer()
+                    }
+                    .foregroundStyle(accent)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(accent.opacity(0.1))
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+
+            // Inline Add Field
+            HStack(spacing: 10) {
+                TextField(s.t("Bugün neyi tamamlamak istiyorsun?", "Add a task for today..."), text: $newTodoText)
+                    .font(.subheadline)
+                    .submitLabel(.done)
+                    .onSubmit { addTodo() }
+
+                Button {
+                    addTodo()
+                } label: {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(newTodoText.trimmingCharacters(in: .whitespaces).isEmpty ? Color.secondary.opacity(0.4) : accent)
+                }
+                .disabled(newTodoText.trimmingCharacters(in: .whitespaces).isEmpty)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .background(Color(.tertiarySystemGroupedBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+            if !todayTodos.isEmpty {
+                VStack(spacing: 8) {
+                    ForEach(todayTodos) { item in
+                        HStack(spacing: 10) {
+                            Button {
+                                withAnimation(.snappy) {
+                                    item.isCompleted.toggle()
+                                    try? context.save()
+                                    hapticTrigger += 1
+                                    syncWidgetSnapshot()
+                                }
+                            } label: {
+                                Image(systemName: item.isCompleted ? "checkmark.circle.fill" : "circle")
+                                    .font(.title3)
+                                    .foregroundStyle(item.isCompleted ? accent : .secondary)
+                            }
+                            .buttonStyle(.plain)
+
+                            Text(item.title)
+                                .font(.subheadline)
+                                .strikethrough(item.isCompleted, color: .secondary)
+                                .foregroundStyle(item.isCompleted ? .secondary : .primary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+
+                            Button {
+                                withAnimation {
+                                    context.delete(item)
+                                    try? context.save()
+                                    syncWidgetSnapshot()
+                                }
+                            } label: {
+                                Image(systemName: "xmark")
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(.tertiary)
+                                    .padding(6)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .padding(.vertical, 2)
+                    }
+                }
+            }
+        }
+        .daylaoCard()
+    }
+
+    // MARK: - Custom Habits Section
+
+    private func habitsSection(s: DaylaoStrings, accent: Color) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text(s.dailyHabits).font(.headline)
+                Spacer()
+                Button {
+                    showAddHabit = true
+                } label: {
+                    Label(s.t("Ekle", "Add"), systemImage: "plus")
+                        .font(.caption.weight(.bold))
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.mini)
+                .tint(accent)
+            }
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(habits) { habit in
+                        let isDone = habit.isCompleted(on: today)
+                        let streak = habit.currentStreak(referenceDate: today)
+                        let progress = min(Double(streak) / Double(max(1, state.goalDuration)), 1.0)
+
+                        Button {
+                            toggleCustomHabit(habit)
+                        } label: {
+                            VStack(spacing: 8) {
+                                ZStack {
+                                    Circle()
+                                        .stroke(
+                                            isDone ? Color.white.opacity(0.28) : habit.color.opacity(0.18),
+                                            lineWidth: 3.5
+                                        )
+                                    Circle()
+                                        .trim(from: 0, to: progress)
+                                        .stroke(
+                                            isDone ? Color.white : habit.color,
+                                            style: StrokeStyle(lineWidth: 3.5, lineCap: .round)
+                                        )
+                                        .rotationEffect(.degrees(-90))
+                                    Image(systemName: habit.sfSymbol)
+                                        .font(.system(size: 16, weight: .semibold))
+                                        .foregroundStyle(isDone ? .white : habit.color)
+                                }
+                                .frame(width: 40, height: 40)
+
+                                Text(habit.name)
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(isDone ? .white : .primary)
+                                    .lineLimit(1)
+
+                                Text("\(streak)/\(state.goalDuration)")
+                                    .font(.caption2)
+                                    .foregroundStyle(isDone ? .white.opacity(0.8) : .secondary)
+                            }
+                            .frame(width: 92)
+                            .padding(.vertical, 12)
+                            .padding(.horizontal, 6)
+                            .background(isDone ? habit.color : Color(.secondarySystemGroupedBackground))
+                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            Button {
+                                editingHabit = habit
+                            } label: {
+                                Label(s.t("Düzenle", "Edit"), systemImage: "pencil")
+                            }
+                            Button(role: .destructive) {
+                                context.delete(habit)
+                                try? context.save()
+                                syncWidgetSnapshot()
+                            } label: {
+                                Label(s.delete, systemImage: "trash")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - Actions & Widget Sync
+
+    private func addTodo() {
+        let trimmed = newTodoText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        withAnimation(.snappy) {
+            context.insert(TodoItem(title: trimmed, date: today))
+            try? context.save()
+            newTodoText = ""
+            hapticTrigger += 1
+            syncWidgetSnapshot()
+        }
+    }
+
+    private func carryOverYesterdayTodos() {
+        withAnimation(.snappy) {
+            for old in yesterdayUnfinishedTodos {
+                old.dateKey = todayKey
+            }
+            try? context.save()
+            hapticTrigger += 1
+            syncWidgetSnapshot()
+        }
+    }
+
+    private func toggleCustomHabit(_ habit: CustomHabit) {
+        hapticTrigger += 1
+        habit.toggle(on: today)
+        try? context.save()
+        syncWidgetSnapshot()
+
+        if habit.isCompleted(on: today) {
+            let streak = habit.currentStreak(referenceDate: today)
+            let goal = state.goalDuration
+            if streak == goal {
+                let next: Int? = (goal == 7) ? 14 : (goal == 14 ? 21 : (goal == 21 ? 30 : nil))
+                if let next {
+                    state.goalDuration = next
+                    levelUpMessage = state.strings.t(
+                        "Harika! \(goal) günlük hedef tamamlandı, yeni hedef: \(next) gün 🎉",
+                        "Awesome! \(goal)-day goal reached! Next target: \(next) days 🎉"
+                    )
+                }
+            }
+        }
+    }
+
+    private func applyPendingWidgetToggles() {
+        let pending = SharedWidgetStore.consumePendingWidgetToggles()
+        guard !pending.isEmpty else { return }
+        for id in pending {
+            if let habit = habits.first(where: { $0.id == id }) {
+                habit.toggle(on: today)
+            }
+        }
+        try? context.save()
+    }
+
+    private func syncWidgetSnapshot() {
+        let habitSnapshots = habits.prefix(6).map { h in
+            WidgetHabitSnapshot(
+                id: h.id,
+                name: h.name,
+                sfSymbol: h.sfSymbol,
+                colorHex: h.colorHex,
+                isDoneToday: h.isCompleted(on: today),
+                streak: h.currentStreak(referenceDate: today)
+            )
+        }
+        let snapshot = DaylaoWidgetSnapshot(
+            dateKey: todayKey,
+            journalStreak: state.journalStreak(entries: entries),
+            todayMoodEmoji: todayEntry?.mood.emoji,
+            pendingTodosCount: todayTodos.filter { !$0.isCompleted }.count,
+            completedTodosCount: todayTodos.filter(\.isCompleted).count,
+            habits: habitSnapshots,
+            updatedAt: Date()
+        )
+        SharedWidgetStore.saveSnapshot(snapshot)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func statTile(symbol: String, color: Color, label: String, value: String) -> some View {
@@ -292,42 +531,6 @@ struct HomeView: View {
         .padding(12)
         .background(Color(.secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-    }
-
-    private func toggleHabit(_ habitID: String) {
-        guard let entry = todayEntry else {
-            showSelectMoodAlert = true
-            return
-        }
-        hapticTrigger += 1
-        if entry.activityIDs.contains(habitID) {
-            entry.activityIDs.removeAll { $0 == habitID }
-        } else {
-            entry.activityIDs.append(habitID)
-        }
-        entry.savedStory = StoryService.shared.generate(
-            mood: entry.mood,
-            sleep: entry.sleepQuality.flatMap { SleepQuality(rawValue: $0) },
-            weather: entry.weather.flatMap { DaylaoWeather(rawValue: $0) },
-            activityIDs: entry.activityIDs,
-            locale: state.languageCode
-        )
-        try? context.save()
-
-        if entry.activityIDs.contains(habitID) {
-            let streak = state.habitStreak(habitID: habitID, entries: entries, referenceDate: today)
-            let goal = state.goalDuration
-            if streak == goal {
-                let next: Int? = (goal == 7) ? 14 : (goal == 14 ? 21 : (goal == 21 ? 30 : nil))
-                if let next {
-                    state.goalDuration = next
-                    levelUpMessage = state.strings.t(
-                        "Harika! \(goal) günlük hedef tamamlandı, yeni hedef: \(next) gün 🎉",
-                        "Awesome! \(goal)-day goal reached! Next target: \(next) days 🎉"
-                    )
-                }
-            }
-        }
     }
 }
 
@@ -360,19 +563,19 @@ struct EntryPreviewCard: View {
                         .foregroundStyle(.secondary)
                 }
 
-                if let story = entry.effectiveStory, !story.isEmpty {
-                    Text(story)
-                        .font(.system(.subheadline, design: .serif))
+                if let note = entry.note, !note.isEmpty {
+                    Text(note)
+                        .font(.subheadline)
                         .foregroundStyle(.primary)
-                        .lineLimit(4)
+                        .lineLimit(3)
                         .multilineTextAlignment(.leading)
                 }
 
-                if let note = entry.note, !note.isEmpty {
-                    Text(note)
-                        .font(.footnote)
+                if let story = entry.effectiveStory, !story.isEmpty {
+                    Text(story)
+                        .font(.system(.footnote, design: .serif))
                         .foregroundStyle(.secondary)
-                        .lineLimit(2)
+                        .lineLimit(3)
                         .multilineTextAlignment(.leading)
                 }
 
