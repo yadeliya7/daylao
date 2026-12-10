@@ -31,8 +31,10 @@
 		A10000220000000000000001 /* HabitAndTodo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000230000000000000001 /* HabitAndTodo.swift */; };
 		A10000230000000000000001 /* SharedWidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000240000000000000001 /* SharedWidgetStore.swift */; };
 		A10000240000000000000001 /* HabitEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000250000000000000001 /* HabitEditorSheet.swift */; };
+		A10000250000000000000001 /* MoodCharacterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000260000000000000001 /* MoodCharacterView.swift */; };
 		A20000010000000000000001 /* DaylaoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000001 /* DaylaoWidget.swift */; };
 		A20000020000000000000001 /* SharedWidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000240000000000000001 /* SharedWidgetStore.swift */; };
+		A20000040000000000000001 /* MoodCharacterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000260000000000000001 /* MoodCharacterView.swift */; };
 		A20000030000000000000001 /* DaylaoWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F20000000000000000000001 /* DaylaoWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -88,6 +90,7 @@
 		F10000230000000000000001 /* HabitAndTodo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitAndTodo.swift; sourceTree = "<group>"; };
 		F10000240000000000000001 /* SharedWidgetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedWidgetStore.swift; sourceTree = "<group>"; };
 		F10000250000000000000001 /* HabitEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitEditorSheet.swift; sourceTree = "<group>"; };
+		F10000260000000000000001 /* MoodCharacterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodCharacterView.swift; sourceTree = "<group>"; };
 		F20000010000000000000001 /* DaylaoWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaylaoWidget.swift; sourceTree = "<group>"; };
 		F20000020000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -147,6 +150,7 @@
 			isa = PBXGroup;
 			children = (
 				F10000240000000000000001 /* SharedWidgetStore.swift */,
+				F10000260000000000000001 /* MoodCharacterView.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -314,6 +318,7 @@
 				A10000020000000000000001 /* DailyEntry.swift in Sources */,
 				A10000220000000000000001 /* HabitAndTodo.swift in Sources */,
 				A10000230000000000000001 /* SharedWidgetStore.swift in Sources */,
+				A10000250000000000000001 /* MoodCharacterView.swift in Sources */,
 				A10000030000000000000001 /* AppState.swift in Sources */,
 				A10000040000000000000001 /* DaylaoStrings.swift in Sources */,
 				A10000050000000000000001 /* DaylaoTheme.swift in Sources */,
@@ -341,6 +346,7 @@
 			files = (
 				A20000010000000000000001 /* DaylaoWidget.swift in Sources */,
 				A20000020000000000000001 /* SharedWidgetStore.swift in Sources */,
+				A20000040000000000000001 /* MoodCharacterView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

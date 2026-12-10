@@ -66,10 +66,10 @@ final class DailyEntry {
 
 enum DaylaoMood: String, CaseIterable, Identifiable, Codable {
     case happy
-    case peaceful
-    case hopeful
-    case romantic
-    case nostalgic
+    case calm
+    case excited
+    case inLove
+    case surprised
     case tired
     case sad
     case angry
@@ -77,55 +77,61 @@ enum DaylaoMood: String, CaseIterable, Identifiable, Codable {
     var id: String { rawValue }
 
     static func from(code: String) -> DaylaoMood {
-        DaylaoMood(rawValue: code) ?? .peaceful
+        switch code {
+        case "peaceful": return .calm
+        case "hopeful": return .excited
+        case "romantic": return .inLove
+        case "nostalgic": return .surprised
+        default: return DaylaoMood(rawValue: code) ?? .calm
+        }
     }
 
     var emoji: String {
         switch self {
-        case .happy: return "☀️"
-        case .peaceful: return "🌿"
-        case .hopeful: return "🌅"
-        case .romantic: return "🌸"
-        case .nostalgic: return "🍂"
-        case .tired: return "☕"
-        case .sad: return "🌧️"
+        case .happy: return "☁️"
+        case .calm: return "🌿"
+        case .excited: return "⭐️"
+        case .inLove: return "💗"
+        case .surprised: return "🍑"
+        case .tired: return "🌙"
+        case .sad: return "💧"
         case .angry: return "🔥"
         }
     }
 
     var sfSymbol: String {
         switch self {
-        case .happy: return "sun.max.fill"
-        case .peaceful: return "leaf.fill"
-        case .hopeful: return "sunrise.fill"
-        case .romantic: return "heart.fill"
-        case .nostalgic: return "sparkles"
-        case .tired: return "cup.and.saucer.fill"
-        case .sad: return "cloud.rain.fill"
+        case .happy: return "cloud.sun.fill"
+        case .calm: return "leaf.fill"
+        case .excited: return "star.fill"
+        case .inLove: return "heart.fill"
+        case .surprised: return "sparkles"
+        case .tired: return "moon.zzz.fill"
+        case .sad: return "drop.fill"
         case .angry: return "flame.fill"
         }
     }
 
     var color: Color {
         switch self {
-        case .happy: return Color(red: 0.96, green: 0.65, blue: 0.14)
-        case .peaceful: return Color(red: 0.18, green: 0.62, blue: 0.48)
-        case .hopeful: return Color(red: 0.29, green: 0.56, blue: 0.85)
-        case .romantic: return Color(red: 0.88, green: 0.39, blue: 0.53)
-        case .nostalgic: return Color(red: 0.83, green: 0.52, blue: 0.35)
-        case .tired: return Color(red: 0.55, green: 0.43, blue: 0.36)
-        case .sad: return Color(red: 0.36, green: 0.46, blue: 0.58)
-        case .angry: return Color(red: 0.85, green: 0.31, blue: 0.31)
+        case .happy: return Color(red: 0.94, green: 0.72, blue: 0.34)
+        case .calm: return Color(red: 0.42, green: 0.76, blue: 0.62)
+        case .excited: return Color(red: 0.96, green: 0.68, blue: 0.22)
+        case .inLove: return Color(red: 0.93, green: 0.47, blue: 0.62)
+        case .surprised: return Color(red: 0.94, green: 0.64, blue: 0.50)
+        case .tired: return Color(red: 0.64, green: 0.56, blue: 0.84)
+        case .sad: return Color(red: 0.46, green: 0.69, blue: 0.92)
+        case .angry: return Color(red: 0.88, green: 0.38, blue: 0.33)
         }
     }
 
     var score: Double {
         switch self {
         case .happy: return 5.0
-        case .romantic: return 4.6
-        case .peaceful: return 4.5
-        case .hopeful: return 4.3
-        case .nostalgic: return 3.3
+        case .excited: return 4.8
+        case .inLove: return 4.7
+        case .calm: return 4.4
+        case .surprised: return 3.6
         case .tired: return 2.6
         case .sad: return 2.0
         case .angry: return 1.5

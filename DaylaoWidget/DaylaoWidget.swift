@@ -93,8 +93,8 @@ struct DaylaoWidgetView: View {
                     .font(.caption.bold())
                     .foregroundStyle(accent)
                 Spacer()
-                if let emoji = entry.snapshot.todayMoodEmoji {
-                    Text(emoji).font(.subheadline)
+                if let moodCode = entry.snapshot.todayMoodEmoji {
+                    MoodCharacterView(moodCode: moodCode, size: 22)
                 }
             }
 

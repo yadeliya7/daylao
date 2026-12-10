@@ -102,7 +102,7 @@ struct HomeView: View {
                                     editorConfig = EditorSheetConfig(date: today, mood: mood)
                                 } label: {
                                     VStack(spacing: 5) {
-                                        Text(mood.emoji).font(.title2)
+                                        MoodCharacterView(moodCode: mood.rawValue, size: 36)
                                         Text(s.moodName(mood))
                                             .font(.caption2.weight(isSelected ? .bold : .medium))
                                             .lineLimit(1)
@@ -506,7 +506,7 @@ struct HomeView: View {
         let snapshot = DaylaoWidgetSnapshot(
             dateKey: todayKey,
             journalStreak: state.journalStreak(entries: entries),
-            todayMoodEmoji: todayEntry?.mood.emoji,
+            todayMoodEmoji: todayEntry?.mood.rawValue,
             pendingTodosCount: todayTodos.filter { !$0.isCompleted }.count,
             completedTodosCount: todayTodos.filter(\.isCompleted).count,
             habits: habitSnapshots,
@@ -550,13 +550,16 @@ struct EntryPreviewCard: View {
         Button(action: onTap) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text("\(entry.mood.emoji) \(strings.moodName(entry.mood))")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(entry.mood.color)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(entry.mood.color.opacity(0.15))
-                        .clipShape(Capsule())
+                    HStack(spacing: 6) {
+                        MoodCharacterView(moodCode: entry.mood.rawValue, size: 20)
+                        Text(strings.moodName(entry.mood))
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(entry.mood.color)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(entry.mood.color.opacity(0.15))
+                    .clipShape(Capsule())
                     Spacer()
                     Text(shortDate(entry.date, locale: strings.locale))
                         .font(.caption.weight(.medium))

@@ -13,7 +13,7 @@ struct DailyEditorView: View {
     let initialPrompt: String?
 
     @State private var selectedDate: Date = Date()
-    @State private var selectedMood: DaylaoMood = .peaceful
+    @State private var selectedMood: DaylaoMood = .calm
     @State private var selectedSleep: SleepQuality?
     @State private var selectedWeather: DaylaoWeather?
     @State private var selectedActivities: Set<String> = []
@@ -74,7 +74,7 @@ struct DailyEditorView: View {
                                     hapticTick += 1
                                 } label: {
                                     VStack(spacing: 5) {
-                                        Text(mood.emoji).font(.title2)
+                                        MoodCharacterView(moodCode: mood.rawValue, size: 36)
                                         Text(s.moodName(mood))
                                             .font(.caption2.weight(isSelected ? .bold : .medium))
                                             .lineLimit(1)
@@ -373,7 +373,7 @@ struct DailyEditorView: View {
             mediaFilenames = entry.mediaFilenames
             promptQuestion = entry.promptQuestion ?? (applyOverrides ? initialPrompt : nil)
         } else {
-            selectedMood = (applyOverrides ? preselectedMood : nil) ?? .peaceful
+            selectedMood = (applyOverrides ? preselectedMood : nil) ?? .calm
             selectedSleep = nil
             selectedWeather = nil
             selectedActivities = []

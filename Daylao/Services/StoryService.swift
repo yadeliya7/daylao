@@ -74,12 +74,12 @@ final class StoryService {
         switch mood {
         case .happy: return "mood_sentence_nese"
         case .sad: return "mood_sentence_huzun"
-        case .romantic: return "mood_sentence_romantik"
+        case .inLove: return "mood_sentence_romantik"
         case .angry: return "mood_sentence_sinirli"
         case .tired: return "mood_sentence_yorgun"
-        case .hopeful: return "mood_sentence_umut"
-        case .peaceful: return "mood_sentence_huzur"
-        case .nostalgic: return "mood_sentence_nostaljik"
+        case .excited: return "mood_sentence_umut"
+        case .calm: return "mood_sentence_huzur"
+        case .surprised: return "mood_sentence_nostaljik"
         }
     }
 }

@@ -75,14 +75,14 @@ struct DaylaoStrings {
     // Moods
     func moodName(_ mood: DaylaoMood) -> String {
         switch mood {
-        case .happy: return t("Neşeli", "Happy")
-        case .peaceful: return t("Huzurlu", "Peaceful")
-        case .hopeful: return t("Umutlu", "Hopeful")
-        case .romantic: return t("Romantik", "Romantic")
-        case .nostalgic: return t("Nostaljik", "Nostalgic")
+        case .happy: return t("Mutlu", "Happy")
+        case .calm: return t("Sakin", "Calm")
+        case .excited: return t("Heyecanlı", "Excited")
+        case .inLove: return t("Aşık", "In Love")
+        case .surprised: return t("Şaşkın", "Surprised")
         case .tired: return t("Yorgun", "Tired")
-        case .sad: return t("Hüzünlü", "Sad")
-        case .angry: return t("Gergin", "Tense")
+        case .sad: return t("Üzgün", "Sad")
+        case .angry: return t("Sinirli", "Angry")
         }
     }
 

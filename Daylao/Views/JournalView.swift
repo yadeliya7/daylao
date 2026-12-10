@@ -35,13 +35,21 @@ struct JournalView: View {
                             moodFilter = nil
                         }
                         ForEach(DaylaoMood.allCases) { mood in
-                            filterPill(
-                                title: "\(mood.emoji) \(s.moodName(mood))",
-                                isSelected: moodFilter == mood,
-                                color: mood.color
-                            ) {
+                            Button {
                                 moodFilter = (moodFilter == mood) ? nil : mood
+                            } label: {
+                                HStack(spacing: 5) {
+                                    MoodCharacterView(moodCode: mood.rawValue, size: 18)
+                                    Text(s.moodName(mood))
+                                        .font(.caption.weight(.semibold))
+                                }
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 6)
+                                .background(moodFilter == mood ? mood.color.opacity(0.2) : Color(.secondarySystemGroupedBackground))
+                                .foregroundStyle(moodFilter == mood ? mood.color : .primary)
+                                .clipShape(Capsule())
                             }
+                            .buttonStyle(.plain)
                         }
                     }
                     .padding(.horizontal, 20)

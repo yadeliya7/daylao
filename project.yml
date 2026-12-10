@@ -40,6 +40,7 @@ targets:
         excludes:
           - Info.plist
       - path: Daylao/Shared/SharedWidgetStore.swift
+      - path: Daylao/Shared/MoodCharacterView.swift
     settings:
       base:
         INFOPLIST_FILE: DaylaoWidget/Info.plist
