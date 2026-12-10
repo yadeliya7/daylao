@@ -20,6 +20,7 @@ jobs:
 
       - name: Build Daylao for iOS Simulator
         run: |
+          set -o pipefail
           xcodebuild \
             -project Daylao.xcodeproj \
             -scheme Daylao \
@@ -27,4 +28,14 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            build 2>&1 | tee build.log
+        continue-on-error: true
+        id: xcode
+
+      - name: Report Xcode errors
+        if: steps.xcode.outcome == 'failure'
+        run: |
+          grep -E "error:|BUILD FAILED|fatal error:" build.log | head -n 30 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
+          exit 1
