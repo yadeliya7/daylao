@@ -181,9 +181,11 @@ struct HomeView: View {
                         }
                     }
                 }
-                .padding(20)
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 104)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(DaylaoAmbientBackground(palette: state.palette))
             .navigationTitle("\(s.greeting()), \(displayName)")
             .navigationBarTitleDisplayMode(.large)
             .sensoryFeedback(.impact(weight: .light), trigger: hapticTrigger)
@@ -528,9 +530,7 @@ struct HomeView: View {
             }
             Spacer()
         }
-        .padding(12)
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .daylaoCard(cornerRadius: 20, padding: 12)
     }
 }
 

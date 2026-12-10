@@ -81,11 +81,12 @@ struct JournalView: View {
                             }
                         }
                         .padding(.horizontal, 20)
-                        .padding(.vertical, 10)
+                        .padding(.top, 10)
+                        .padding(.bottom, 104)
                     }
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .background(DaylaoAmbientBackground(palette: state.palette))
             .navigationTitle(s.tabJournal)
             .searchable(text: $searchText, prompt: s.searchPlaceholder)
             .toolbar {

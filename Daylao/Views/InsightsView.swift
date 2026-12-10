@@ -101,9 +101,11 @@ struct InsightsView: View {
                             // 4. Top Activities (Swift Charts BarMark)
                             topActivitiesCard(s: s, accent: accent)
                         }
-                        .padding(20)
+                        .padding(.horizontal, 20)
+                        .padding(.top, 16)
+                        .padding(.bottom, 104)
                     }
-                    .background(Color(.systemGroupedBackground))
+                    .background(DaylaoAmbientBackground(palette: state.palette))
                 }
             }
             .navigationTitle(s.tabInsights)

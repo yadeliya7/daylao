@@ -218,14 +218,17 @@ struct ProfileView: View {
                 Section {
                     HStack {
                         Spacer()
-                        Text("Daylao for iOS • v1.1.0")
+                        Text("Daylao for iOS • v1.2.0 Liquid Glass")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                         Spacer()
                     }
+                    .padding(.bottom, 76)
                 }
                 .listRowBackground(Color.clear)
             }
+            .scrollContentBackground(.hidden)
+            .background(DaylaoAmbientBackground(palette: state.palette))
             .navigationTitle(s.tabProfile)
             .sheet(isPresented: $showEditProfile) {
                 OnboardingView(isEditMode: true)

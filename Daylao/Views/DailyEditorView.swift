@@ -273,7 +273,7 @@ struct DailyEditorView: View {
                 }
                 .padding(20)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(DaylaoAmbientBackground(palette: state.palette))
             .navigationTitle(formattedDateTitle(selectedDate, locale: s.locale))
             .navigationBarTitleDisplayMode(.inline)
             .sensoryFeedback(.selection, trigger: hapticTick)
