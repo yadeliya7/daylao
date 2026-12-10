@@ -20,7 +20,7 @@ struct DaylaoWidgetSnapshot: Codable {
 }
 
 enum SharedWidgetStore {
-    static let appGroupID = "group.com.daylao.ios"
+    static let appGroupID = "group.com.lyciastudios.daylao"
     private static let snapshotKey = "daylao_widget_snapshot_v1"
     private static let toggledIDsKey = "daylao_widget_toggled_ids_v1"
 
